@@ -132,31 +132,26 @@ fun demoAllFeatures(manager: TaskManager) {
         demoTasks.forEach { manager.addTask(it) }
     }
     
-    // 1. Show initial state
+
     println("\n1. 📋 INITIAL TASK LIST:")
     manager.listAllTasks()
     
-    // 2. Demonstrate conditionals and loops
     println("\n2. 🔄 COMPLETING TASKS:")
     manager.completeTask("Learn Kotlin")
-    manager.completeTask("Non-existent Task") // Shows error handling
+    manager.completeTask("Non-existent Task")
     
-    // 3. Show collections and data class
     println("\n3. 📊 PROGRESS WITH DATA CLASS:")
     showProgress(manager)
     
-    // 4. Demonstrate WHEN expressions
     println("\n4. 🔍 TASK ANALYSIS WITH WHEN:")
     showTaskAnalysis(manager)
     
-    // 5. Show extension functions
     println("\n5. 🛠️ EXTENSION FUNCTIONS:")
     manager.getPendingTasks().take(2).forEach { 
         println(it.getDetailedInfo())
         println("---")
     }
     
-    // 6. Show polymorphism
     println("\n6. 🎭 POLYMORPHISM DEMO:")
     manager.getPendingTasks().forEach { task ->
         println("${task.title}: ${manager.getTaskType(task)} - Priority: ${task.calculatePriority()}")
